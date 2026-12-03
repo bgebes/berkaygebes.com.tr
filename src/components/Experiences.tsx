@@ -20,8 +20,8 @@ interface ExperiencesProps {
 const Experiences: React.FC<ExperiencesProps> = ({ experiences: expProp, events: evtProp }) => {
   const experiences = expProp && expProp.length > 0 ? expProp : [
     { role: "Research Assistant", org: "Hitit University", period: "Mar 2025 – Present", loc: "Çorum, Türkiye", desc: "Leading advanced research in Machine Learning and Computer Vision. Contributing to academic curriculum, mentoring engineering students, and developing institutional AI intelligence projects.", type: "work" },
-    { role: "Volunteer Software Developer", org: "CEITSS, AUS Turkey", period: "Nov 2023 – Feb 2025", loc: "Samsun, Türkiye", desc: "Contributed to the development of intelligent transportation systems (SHATRIP). Lead architect for multidisciplinary smart city systems sponsored by the Intelligent Transportation Systems Association of Turkey (AUS Turkey).", type: "work" },
-    { role: "Software Engineer Intern", org: "isTechSoft Yazılım", period: "Jun 2023 – Oct 2023", loc: "Samsun, Türkiye", desc: "Built cross-platform mobile apps using Flutter. Implemented MVC architecture, managed complex state with GetX, and integrated Firebase for real-time backend synchronization.", type: "work" }
+    { role: "Researcher", org: "CEITSS, AUS Turkey", period: "Nov 2023 – Present", loc: "Samsun, Türkiye", desc: "Contributed to the development of intelligent transportation systems (SHATRIP). Lead architect for multidisciplinary smart city systems sponsored by the Intelligent Transportation Systems Association of Turkey (AUS Turkey).", type: "work" },
+    { role: "Intern Software Engineer", org: "isTechSoft Yazılım", period: "Jun 2023 – Oct 2023", loc: "Samsun, Türkiye", desc: "Built cross-platform mobile apps using Flutter. Implemented MVC architecture, managed complex state with GetX, and integrated Firebase for real-time backend synchronization.", type: "work" }
   ];
 
   const events = evtProp && evtProp.length > 0 ? evtProp : [

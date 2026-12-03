@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowRight, FolderGit2 } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import * as LucideIcons from 'lucide-react';
 import contentData from '../../../src/data/content.json';
 
@@ -18,24 +18,32 @@ const DEFAULT_PROJECTS = [
 
 const DEFAULT_CATEGORIES = [
   {
-    label: 'Source Code',
-    iconName: 'Code',
+    label: 'Materials',
+    iconName: 'FolderOpen',
     resources: [],
   },
 ];
 
 export default function PortfolioPage() {
-  const [activeCategory, setActiveCategory] = useState('projects');
   const projects = contentData.projects.projects?.length
     ? contentData.projects.projects
     : DEFAULT_PROJECTS;
   const categories = contentData.contents.categories?.length
     ? contentData.contents.categories
     : DEFAULT_CATEGORIES;
-  const getIcon = (name: string, size: number) => {
-    const IconComponent = (LucideIcons as any)[name] || LucideIcons.ExternalLink;
-    return <IconComponent size={size} />;
-  };
+  const projectTab = { key: 'projects', label: 'Projects', iconName: 'FolderGit2', count: projects.length };
+  const resourceTabs = categories.map((category) => ({
+    key: category.label.trim(),
+    label: category.label.trim(),
+    iconName: category.iconName,
+    count: category.resources?.length ?? 0,
+  }));
+  const tabs = [
+    ...resourceTabs.filter((tab) => tab.key === 'Materials'),
+    projectTab,
+    ...resourceTabs.filter((tab) => tab.key !== 'Materials'),
+  ];
+  const [activeCategory, setActiveCategory] = useState(tabs[0].key);
   const selectedCategory = categories.find((category: any) => category.label.trim() === activeCategory);
 
   return (
@@ -44,35 +52,25 @@ export default function PortfolioPage() {
         <header className="page-header-minimal">
           <h1 className="page-title-display">Portfolio.</h1>
           <p className="page-sub-display">
-            Projects, source code, publications, and technical resources.
+            Materials, projects, publications, and technical resources.
           </p>
         </header>
 
         <section className="portfolio-section portfolio-resources">
           <nav className="portfolio-category-tabs" aria-label="Portfolio categories">
-            <button
-              type="button"
-              className={`portfolio-category-tab ${activeCategory === 'projects' ? 'is-active' : ''}`}
-              onClick={() => setActiveCategory('projects')}
-              aria-selected={activeCategory === 'projects'}
-            >
-              <FolderGit2 size={20} />
-              <span>Projects</span>
-              <small>{projects.length}</small>
-            </button>
-            {categories.map((category: any, index: number) => {
-              const categoryKey = category.label.trim();
+            {tabs.map(({ key, label, iconName, count }) => {
+              const Icon = (LucideIcons as any)[iconName] || LucideIcons.ExternalLink;
               return (
                 <button
                   type="button"
-                  key={index}
-                  className={`portfolio-category-tab ${activeCategory === categoryKey ? 'is-active' : ''}`}
-                  onClick={() => setActiveCategory(categoryKey)}
-                  aria-selected={activeCategory === categoryKey}
+                  key={key}
+                  className={`portfolio-category-tab ${activeCategory === key ? 'is-active' : ''}`}
+                  onClick={() => setActiveCategory(key)}
+                  aria-selected={activeCategory === key}
                 >
-                  {getIcon(category.iconName, 20)}
-                  <span>{category.label}</span>
-                  <small>{category.resources?.length || 0}</small>
+                  <Icon size={20} />
+                  <span>{label}</span>
+                  <small>{count}</small>
                 </button>
               );
             })}

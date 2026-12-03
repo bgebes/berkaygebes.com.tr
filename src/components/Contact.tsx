@@ -51,8 +51,11 @@ const Contact: React.FC<ContactProps> = ({ data }) => {
           <div className="contact-footer-info">
             <div className="copy-text">© {new Date().getFullYear()} Berkay Gebeş.</div>
             <div className="powered-by">
-              <span>Built with <a href="https://antigravity.google/" target="_blank" rel="noopener noreferrer">Google Antigravity</a></span>
-              <span>and <a href="https://github.com/features/copilot" target="_blank" rel="noopener noreferrer">GitHub Copilot</a></span>
+              <span>
+                Built with <a href="https://antigravity.google/" target="_blank" rel="noopener noreferrer">Google Antigravity</a>,{' '}
+                <a href="https://github.com/features/copilot" target="_blank" rel="noopener noreferrer">GitHub Copilot</a>, and{' '}
+                <a href="https://openai.com/codex/" target="_blank" rel="noopener noreferrer">ChatGPT Codex</a>
+              </span>
             </div>
           </div>
 

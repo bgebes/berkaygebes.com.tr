@@ -119,10 +119,10 @@
       },
       {
         "id": 198,
-        "role": "Volunteer Software Developer",
+        "role": "Researcher",
         "title": null,
         "org": "CEITSS, AUS Turkey",
-        "period": "Nov 2023 – Feb 2025",
+        "period": "Nov 2023 – Present",
         "date": null,
         "loc": "Samsun, Türkiye",
         "desc": "Contributed to the development of intelligent transportation systems (SHATRIP). Lead architect for multidisciplinary smart city systems sponsored by the Intelligent Transportation Systems Association of Turkey (AUS Turkey).",
@@ -130,7 +130,7 @@
       },
       {
         "id": 199,
-        "role": "Software Engineer Intern",
+        "role": "Intern Software Engineer",
         "title": null,
         "org": "isTechSoft Software",
         "period": "Jun 2023 – Oct 2023",
@@ -294,8 +294,8 @@
     "categories": [
       {
         "id": 21,
-        "label": "Source Code",
-        "iconName": "Code",
+        "label": "Materials",
+        "iconName": "FolderOpen",
         "resources": [
           {
             "id": 43,
@@ -311,24 +311,6 @@
               "ws",
               "graphql-yoga",
               "graphql-ws"
-            ]
-          },
-          {
-            "id": 44,
-            "categoryId": 21,
-            "title": "Archived Source Codes",
-            "desc": "That's my older practices.",
-            "iconName": "Code",
-            "link": "https://github.com/bgebes/archive",
-            "tags": [
-              "ruby",
-              "python",
-              "c",
-              "java",
-              "jekyll",
-              "dart",
-              "php",
-              "csharp"
             ]
           }
         ]
